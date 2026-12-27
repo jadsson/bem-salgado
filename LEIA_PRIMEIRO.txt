@@ -1,0 +1,44 @@
+BEM SALGADO - KIT DE CONVERSAO PARA APLICATIVO WINDOWS (ELECTRON)
+
+ESTE ARQUIVO ZIP NAO E O INSTALADOR .EXE.
+Ele acrescenta ao seu projeto React/Python os arquivos necessarios para gerar
+um instalador Windows que abre o programa em uma janela propria.
+
+1. FECHAR O SISTEMA E FAZER BACKUP
+   Feche o Python, o Vite e o navegador.
+   Copie a pasta atual Bem Salgado para outro local seguro.
+   Copie tambem lanchonete.db para um local de backup.
+
+2. EXTRAIR O KIT
+   Extraia o CONTEUDO deste ZIP diretamente na pasta do projeto:
+   C:\Users\jadso\Downloads\bem-salgado-1
+   Deve ficar ao lado de backend.py, package.json e src.
+   Nao substitua backend.py, src/App.jsx ou lanchonete.db.
+
+3. GERAR INSTALADOR
+   Execute GERAR_INSTALADOR_WINDOWS.bat (duplo clique).
+   O script instala dependencias, compila React, empacota Python e gera
+   o instalador na pasta release.
+
+4. INSTALAR
+   Abra o instalador .exe da pasta release. Um atalho Bem Salgado sera criado.
+   O aplicativo inicia a API Python automaticamente, sem PowerShell.
+
+5. SEUS DADOS
+   O aplicativo instalado usa um NOVO banco em:
+   %APPDATA%\bem-salgado-desktop\lanchonete.db
+   O caminho exato depende da pasta de dados escolhida pelo Electron.
+   Para migrar: feche o aplicativo, faca backup do banco novo e copie seu
+   lanchonete.db antigo para esse caminho. Depois abra o aplicativo.
+   NUNCA mova o banco original sem backup.
+
+OBSERVACOES
+- A compilacao do instalador deve ser feita no Windows.
+- Se o Python 3.15 nao aceitar a versao de PyInstaller instalada, use uma
+  versao compativel do Python/PyInstaller para o empacotamento.
+- O aplicativo e local e nao precisa de conexao para registrar vendas.
+- A interface ainda usa fontes externas do Google como aprimoramento visual;
+  sem internet, fontes alternativas do sistema serao usadas.
+- O servidor local usa 127.0.0.1, nao e um sistema multiusuario.
+- Instalador nao assinado pode gerar avisos de seguranca do Windows.
+- O sistema nao emite documentos fiscais nem integra pagamentos.
